@@ -1,0 +1,7 @@
+import { useState } from 'react'
+
+export default function SampleBill() {
+  const [fact, setFact] = useState('amount')
+  const label = fact === 'amount' ? 'Amount ₹1,850 is highlighted in the bill.' : 'Due date 12 November is highlighted in the bill.'
+  return <div className="bill-wrap"><p className="sample-label">Sample, not a real bill</p><div className="bill" aria-label="Sample electricity bill"><div className="bill-brand"><span>WB</span><div><b>West Bengal Power</b><small>Electricity service statement</small></div></div><div className="bill-rule" /><div className="bill-grid"><span>Consumer name</span><b>R. Das</b><span>Billing period</span><b>01 Oct – 31 Oct</b><span>Units used</span><b>142 kWh</b><span className={fact === 'amount' ? 'highlighted' : ''}>Amount due</span><strong className={fact === 'amount' ? 'highlighted' : ''}>₹1,850</strong><span className={fact === 'due' ? 'highlighted' : ''}>Due date</span><strong className={fact === 'due' ? 'highlighted' : ''}>12 Nov</strong></div><div className="bill-bar"><span>Payment status</span><b>Due</b></div></div><div className="fact-controls" aria-label="Highlight facts in bill"><button onClick={() => setFact('amount')} aria-pressed={fact === 'amount'}>Amount <b>₹1,850</b></button><button onClick={() => setFact('due')} aria-pressed={fact === 'due'}>Due date <b>12 Nov</b></button></div><p className="sr-only" aria-live="polite">{label}</p></div>
+}
